@@ -1,0 +1,12 @@
+#toplevel_page_payam .wp-menu-image {
+    width: 20px !important;
+    height: 20px !important;
+    padding: 7px !important;
+}
+
+/* Style the image inside wp-menu-image */
+#toplevel_page_payam .wp-menu-image img {
+    width: 100% !important;
+    height: auto !important;
+    padding: 0 !important;
+}

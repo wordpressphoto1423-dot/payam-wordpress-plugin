@@ -1,0 +1,524 @@
+/* Payam Analytics Page – mockup-faithful styling */
+
+.payam-analytics-wrap {
+	--an-bg: #f1f1f1;
+	--an-card-bg: #ffffff;
+	--an-border: #ececec;
+	--an-text: #1f2937;
+	--an-muted: #9ca3af;
+	--an-green: #16a34a;
+	--an-green-bg: #16a34a;
+	--an-red: #dc2626;
+	--an-red-bg: #dc2626;
+	--an-gold-flat: #facc15;
+	--an-emerald-flat: #22c55e;
+	--an-shadow: 0 1px 2px rgba(0, 0, 0, .04);
+	--an-radius: 10px;
+	font-family: 'Vazir', 'Vazirmatn', Tahoma, sans-serif;
+	color: var(--an-text);
+	background: var(--an-bg);
+	padding: 24px 16px 48px;
+	margin-right: -20px;
+	/* offset wp-admin .wrap */
+}
+
+.payam-analytics-wrap * {
+	box-sizing: border-box;
+}
+
+/* ── Header ────────────────────────────────────────────────────────────── */
+
+.payam-an-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 24px;
+	flex-wrap: wrap;
+	gap: 16px;
+}
+
+.payam-an-title {
+	font-size: 20px;
+	font-weight: 700;
+	margin: 0;
+	color: var(--an-text);
+	font-family: 'Vazir', 'Vazirmatn', Tahoma, sans-serif;
+}
+
+.payam-analytics-wrap h1,
+.payam-analytics-wrap h2,
+.payam-analytics-wrap h3 {
+	font-family: 'Vazir', 'Vazirmatn', Tahoma, sans-serif;
+}
+
+.payam-an-dates {
+	display: flex;
+	gap: 18px;
+	flex-wrap: wrap;
+	align-items: center;
+}
+
+.payam-an-chip {
+	padding: 4px 2px;
+	font-size: 13px;
+	color: var(--an-muted);
+	text-decoration: none;
+	border-radius: 0;
+	background: transparent;
+	border: 0;
+	transition: color .15s;
+}
+
+.payam-an-chip:hover {
+	color: var(--an-text);
+}
+
+.payam-an-chip:focus {
+	box-shadow: none;
+	outline: 0;
+}
+
+.payam-an-chip.is-active {
+	color: var(--an-text);
+	font-weight: 600;
+}
+
+.payam-an-custom {
+	display: inline-flex;
+	gap: 6px;
+	align-items: center;
+	margin-right: 8px;
+}
+
+.payam-an-custom input[type=date] {
+	font-size: 12px;
+	padding: 4px 6px;
+}
+
+/* ── KPI cards row ─────────────────────────────────────────────────────── */
+
+.payam-an-kpis {
+	display: grid;
+	grid-template-columns: 3fr 3fr repeat(7, 2fr);
+	gap: 12px;
+	margin-bottom: 24px;
+	direction: ltr;
+}
+
+@media (max-width: 1500px) {
+	.payam-an-kpis {
+		grid-template-columns: repeat(5, 1fr);
+	}
+}
+
+@media (max-width: 900px) {
+	.payam-an-kpis {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+.payam-an-card {
+	background: var(--an-card-bg);
+	border-radius: var(--an-radius);
+	padding: 14px 18px;
+	min-height: 78px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	box-shadow: var(--an-shadow);
+}
+
+.payam-an-card-label {
+	font-size: 12px;
+	color: var(--an-muted);
+	margin-bottom: 6px;
+}
+
+.payam-an-card-value {
+	font-size: 22px;
+	font-weight: 700;
+	line-height: 1;
+}
+
+.payam-an-card-value .green {
+	color: var(--an-green);
+}
+
+.payam-an-card-value .red {
+	color: var(--an-red);
+}
+
+/* Order cards (paid / canceled) — full-bleed color */
+.payam-an-card-order {
+	color: #fff;
+	min-height: 78px;
+	box-shadow: none;
+}
+
+.payam-an-card-order .payam-an-card-label,
+.payam-an-card-order small {
+	color: rgba(255, 255, 255, .85);
+}
+
+.payam-an-card-order.tone-green {
+	background: var(--an-green-bg);
+}
+
+.payam-an-card-order.tone-red {
+	background: var(--an-red-bg);
+}
+
+.payam-an-card-row {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 6px;
+}
+
+.payam-an-card-count {
+	font-size: 16px;
+	font-weight: 700;
+}
+
+.payam-an-card-count small {
+	font-size: 11px;
+	font-weight: 400;
+	margin-right: 4px;
+}
+
+.payam-an-card-amount {
+	font-size: 18px;
+	font-weight: 700;
+}
+
+.payam-an-card-amount small {
+	font-size: 11px;
+	font-weight: 400;
+	margin-right: 4px;
+	opacity: .85;
+}
+
+/* ── Section ───────────────────────────────────────────────────────────── */
+
+.payam-an-section {
+	background: var(--an-card-bg);
+	border-radius: var(--an-radius);
+	padding: 18px 22px;
+	margin-bottom: 16px;
+	box-shadow: var(--an-shadow);
+}
+
+.payam-an-section-head {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	border-bottom: 1px solid var(--an-border);
+	padding-bottom: 10px;
+	margin-bottom: 18px;
+}
+
+.payam-an-section-head h2 {
+	font-size: 14px;
+	font-weight: 700;
+	margin: 0;
+	color: var(--an-text);
+	font-family: 'Vazir', 'Vazirmatn', Tahoma, sans-serif;
+}
+
+.payam-an-export {
+	font-size: 12px;
+	color: var(--an-muted);
+	text-decoration: none;
+	padding: 4px 8px;
+	border-radius: 4px;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.payam-an-export svg {
+	width: 14px;
+	height: 14px;
+	stroke: currentColor;
+	fill: none;
+	flex-shrink: 0;
+}
+
+.payam-an-export:hover {
+	color: var(--an-text);
+	background: var(--an-bg);
+}
+
+.payam-an-section-body {
+	display: grid;
+	grid-template-columns: 1fr 260px;
+	gap: 60px;
+	align-items: start;
+}
+
+@media (max-width: 1100px) {
+	.payam-an-section-body {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* ── Chart side ───────────────────────────────────────────────────────── */
+
+.payam-an-chart {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 10px;
+}
+
+.payam-an-chart canvas {
+	max-width: 200px;
+	max-height: 200px;
+}
+
+.payam-an-chart-legend {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	font-size: 12px;
+	width: 100%;
+}
+
+.payam-an-chart-legend .legend-row {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 8px;
+}
+
+.payam-an-chart-legend .legend-name {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.payam-an-chart-legend .legend-dot {
+	width: 8px;
+	height: 8px;
+	border-radius: 2px;
+	display: inline-block;
+}
+
+.payam-an-chart-legend .legend-pct {
+	color: var(--an-muted);
+	font-weight: 600;
+}
+
+.payam-an-chart-note {
+	font-size: 11px;
+	color: var(--an-muted);
+	text-align: center;
+	margin-top: 6px;
+}
+
+/* ── Table ─────────────────────────────────────────────────────────────── */
+
+.payam-an-table-wrap {
+	overflow-x: auto;
+	scrollbar-width: thin;
+	scrollbar-color: #cbd5e1 transparent;
+}
+
+.payam-an-table-wrap::-webkit-scrollbar {
+	height: 6px;
+	width: 6px;
+}
+
+.payam-an-table-wrap::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+.payam-an-table-wrap::-webkit-scrollbar-thumb {
+	background: #cbd5e1;
+	border-radius: 999px;
+}
+
+.payam-an-table-wrap::-webkit-scrollbar-thumb:hover {
+	background: #94a3b8;
+}
+
+.payam-an-table-wrap::-webkit-scrollbar-corner {
+	background: transparent;
+}
+
+.payam-an-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 12px;
+}
+
+.payam-an-table thead th {
+	color: var(--an-muted);
+	font-weight: 500;
+	padding: 8px 6px;
+	border-bottom: 1px solid var(--an-border);
+	text-align: center;
+	white-space: nowrap;
+}
+
+.payam-an-table tbody td {
+	padding: 10px 6px;
+	border-bottom: 1px solid var(--an-border);
+	text-align: center;
+	white-space: nowrap;
+	font-size: 13px;
+}
+
+.payam-an-table tbody tr:last-child td {
+	border-bottom: 0;
+}
+
+.payam-an-table td.col-label {
+	text-align: right;
+	font-weight: 500;
+}
+
+.payam-an-table td.red {
+	color: var(--an-red);
+}
+
+.payam-an-table td.green {
+	color: var(--an-green);
+}
+
+.payam-an-table td small {
+	color: var(--an-muted);
+	font-size: 10px;
+	margin-right: 2px;
+}
+
+.payam-an-table tr.is-total td {
+	font-weight: 700;
+	border-top: 1px solid var(--an-border);
+	background: #fafafa;
+}
+
+.payam-an-empty {
+	text-align: center;
+	padding: 24px;
+	color: var(--an-muted);
+}
+
+/* ── Champion cards (source section) ───────────────────────────────────── */
+
+.payam-an-champions {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 16px;
+}
+
+@media (max-width: 700px) {
+	.payam-an-champions {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* Source section: champions replace the donut column */
+.payam-an-section--source .payam-an-section-body {
+	grid-template-columns: 540px 1fr;
+	gap: 24px;
+}
+
+@media (max-width: 1300px) {
+	.payam-an-section--source .payam-an-section-body {
+		grid-template-columns: 1fr 460px;
+	}
+}
+
+@media (max-width: 1100px) {
+	.payam-an-section--source .payam-an-section-body {
+		grid-template-columns: 1fr;
+	}
+}
+
+.payam-an-champion {
+	border-radius: 12px;
+	padding: 32px 24px;
+	text-align: center;
+	min-height: 520px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	color: #0f172a;
+	font-family: 'Vazir', 'Vazirmatn', Tahoma, sans-serif;
+}
+
+.payam-an-champion.gold {
+	background: var(--an-gold-flat);
+}
+
+.payam-an-champion.green {
+	background: var(--an-emerald-flat);
+}
+
+.payam-an-champion-icon {
+	margin-top: 24px;
+	line-height: 0;
+	color: #0f172a;
+}
+
+.payam-an-champion-icon svg {
+	display: block;
+}
+
+.payam-an-champion-label {
+	font-size: 15px;
+	font-weight: 600;
+	margin-top: 16px;
+	margin-bottom: auto;
+	color: #0f172a;
+}
+
+.payam-an-champion-name {
+	font-size: 64px;
+	font-weight: 800;
+	margin: 0;
+	letter-spacing: -1px;
+	color: #0f172a;
+	line-height: 1.1;
+}
+
+.payam-an-champion-foot {
+	margin-top: auto;
+	margin-bottom: 24px;
+	width: 100%;
+}
+
+.payam-an-champion-foot small {
+	display: block;
+	font-size: 13px;
+	font-weight: 500;
+	margin-bottom: 8px;
+	color: #0f172a;
+}
+
+.payam-an-champion-foot strong {
+	display: block;
+	font-size: 30px;
+	font-weight: 800;
+	color: #0f172a;
+	letter-spacing: -.5px;
+}
+
+.payam-an-champion-foot strong small {
+	display: block;
+	font-size: 13px;
+	font-weight: 500;
+	margin-top: 6px;
+	margin-bottom: 0;
+}
+
+@media (max-width: 700px) {
+	.payam-an-champion {
+		min-height: 420px;
+	}
+
+	.payam-an-champion-name {
+		font-size: 48px;
+	}
+}

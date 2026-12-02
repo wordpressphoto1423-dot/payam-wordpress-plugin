@@ -1,0 +1,1205 @@
+/* Payam – Post List Send Button & Status Styles */
+
+@font-face {
+	font-family: Vazirmatn;
+	src: url('../fonts/Vazirmatn-Thin.woff2') format('woff2');
+	font-weight: 100;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: Vazirmatn;
+	src: url('../fonts/Vazirmatn-ExtraLight.woff2') format('woff2');
+	font-weight: 200;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: Vazirmatn;
+	src: url('../fonts/Vazirmatn-Light.woff2') format('woff2');
+	font-weight: 300;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: Vazirmatn;
+	src: url('../fonts/Vazirmatn-Regular.woff2') format('woff2');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: Vazirmatn;
+	src: url('../fonts/Vazirmatn-Medium.woff2') format('woff2');
+	font-weight: 500;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: Vazirmatn;
+	src: url('../fonts/Vazirmatn-SemiBold.woff2') format('woff2');
+	font-weight: 600;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: Vazirmatn;
+	src: url('../fonts/Vazirmatn-Bold.woff2') format('woff2');
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: Vazirmatn;
+	src: url('../fonts/Vazirmatn-ExtraBold.woff2') format('woff2');
+	font-weight: 800;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: Vazirmatn;
+	src: url('../fonts/Vazirmatn-Black.woff2') format('woff2');
+	font-weight: 900;
+	font-style: normal;
+	font-display: swap;
+}
+
+:root {
+	--payam-primary: #FFB109;
+	--payam-primary-hover: #E59A00;
+	--payam-success: #10b981;
+	--payam-danger: #ef4444;
+	--payam-dark: #1f2937;
+	--payam-text-light: #6b7280;
+	--payam-border: #e5e7eb;
+}
+
+/* ── List-table column: per-channel send stack ─────────────────────────── */
+
+.column-payam_status {
+	width: 220px;
+}
+
+.payam-cell-stack {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	align-items: stretch;
+	padding: 6px 0;
+	min-width: 190px;
+	font-family: Vazirmatn, Tahoma, sans-serif;
+	direction: rtl;
+}
+
+.payam-cell-stack button {
+	font-family: Vazirmatn, Tahoma, sans-serif !important;
+}
+
+.payam-row-send-all,
+.payam-row-send {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	width: 100%;
+	min-height: 34px;
+	padding: 6px 12px;
+	border-radius: 8px;
+	font-size: 13px;
+	font-weight: 700;
+	cursor: pointer;
+	transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+	line-height: 1.2;
+	box-sizing: border-box;
+}
+
+.payam-row-send-all {
+	background: #111827;
+	color: #fff;
+	border: 1px solid #111827;
+}
+
+.payam-row-send-all .payam-row-logo {
+	width: 18px;
+	height: 18px;
+	object-fit: contain;
+	flex-shrink: 0;
+	display: block;
+	filter: none;
+}
+
+.payam-row-send-all:hover .payam-row-logo {
+	filter: brightness(0) invert(1);
+}
+
+.payam-row-send-all:hover {
+	background: var(--payam-primary);
+	border-color: var(--payam-primary);
+	color: #fff;
+	box-shadow: 0 2px 8px rgba(255, 177, 9, 0.25);
+}
+
+.payam-row-send-all:disabled,
+.payam-row-send:disabled {
+	opacity: 0.6;
+	cursor: not-allowed;
+}
+
+.payam-row-send {
+	background: #fff;
+	color: #111827;
+	border: 1px solid #e5e7eb;
+}
+
+.payam-row-send img {
+	width: 18px;
+	height: 18px;
+	object-fit: contain;
+	flex-shrink: 0;
+	display: block;
+}
+
+.payam-row-send span {
+	flex: 1;
+	text-align: center;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.payam-row-send:hover {
+	border-color: var(--payam-primary);
+	box-shadow: 0 0 0 1px var(--payam-primary) inset;
+}
+
+.payam-cell-ch {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.payam-cell-status {
+	display: block;
+	text-align: center;
+	font-size: 12px;
+	font-weight: 600;
+	padding: 3px 8px;
+	border-radius: 6px;
+	line-height: 1.4;
+}
+
+.payam-cell-status.payam-status-success {
+	background: #d1fae5;
+	color: #065f46;
+}
+
+.payam-cell-status.payam-status-failed {
+	background: #fee2e2;
+	color: #991b1b;
+}
+
+.payam-cell-status.payam-status-pending {
+	background: #f3f4f6;
+	color: #6b7280;
+}
+
+.payam-cell-status.payam-status-sending {
+	background: #fef3c7;
+	color: #92400e;
+	animation: payam-pulse-status 1.2s ease-in-out infinite;
+}
+
+/* ── Send buttons ─────────────────────────────────────────────────────────── */
+
+.payam-send-post-row,
+.payam-send-product-row {
+	padding: 4px 10px !important;
+	font-size: 11px !important;
+	height: auto !important;
+	background: #fff !important;
+	border: 1px solid var(--payam-primary) !important;
+	color: var(--payam-primary) !important;
+	font-weight: 600 !important;
+	border-radius: 4px !important;
+	transition: all 0.2s ease !important;
+	cursor: pointer !important;
+	white-space: nowrap !important;
+	line-height: 1.6 !important;
+}
+
+.payam-send-post-row:hover,
+.payam-send-product-row:hover {
+	background: var(--payam-primary) !important;
+	color: #fff !important;
+	border-color: var(--payam-primary) !important;
+	box-shadow: 0 2px 8px rgba(255, 177, 9, 0.25) !important;
+}
+
+.payam-send-post-row:disabled,
+.payam-send-product-row:disabled {
+	opacity: 0.5 !important;
+	cursor: not-allowed !important;
+}
+
+.payam-send-post-row.loading,
+.payam-send-product-row.loading {
+	background: var(--payam-primary) !important;
+	color: #fff !important;
+	border-color: var(--payam-primary) !important;
+	animation: payam-pulse 1s ease-in-out infinite !important;
+}
+
+/* ── Keyframes ───────────────────────────────────────────────────────────── */
+
+@keyframes payam-pulse {
+
+	0%,
+	100% {
+		opacity: 1;
+	}
+
+	50% {
+		opacity: 0.6;
+	}
+}
+
+@keyframes payam-pulse-status {
+
+	0%,
+	100% {
+		opacity: 1;
+	}
+
+	50% {
+		opacity: 0.5;
+	}
+}
+
+/* ── Bulk Send Buttons (top-bar group) ─────────────────────────────────── */
+#payam-bulk-send-btn,
+.payam-bulk-platform-btn {
+	margin-right: 6px !important;
+	min-height: 34px !important;
+	padding: 4px 14px !important;
+	border-radius: 8px !important;
+	font-family: Vazirmatn, Tahoma, sans-serif !important;
+	font-weight: 700 !important;
+	font-size: 13px !important;
+	display: inline-flex !important;
+	align-items: center !important;
+	gap: 8px !important;
+	vertical-align: middle !important;
+	line-height: 1.2 !important;
+	box-shadow: none !important;
+}
+
+#payam-bulk-send-btn {
+	background: #111827 !important;
+	border-color: #111827 !important;
+	color: #fff !important;
+}
+
+#payam-bulk-send-btn .payam-bulk-logo {
+	width: 18px;
+	height: 18px;
+	object-fit: contain;
+	flex-shrink: 0;
+	display: block;
+	filter: none;
+}
+
+#payam-bulk-send-btn:hover .payam-bulk-logo,
+#payam-bulk-send-btn:focus .payam-bulk-logo {
+	filter: brightness(0) invert(1);
+}
+
+#payam-bulk-send-btn:hover,
+#payam-bulk-send-btn:focus {
+	background: var(--payam-primary) !important;
+	border-color: var(--payam-primary) !important;
+	color: #fff !important;
+	box-shadow: 0 2px 8px rgba(255, 177, 9, 0.25) !important;
+	outline: none !important;
+}
+
+.payam-bulk-platform-btn {
+	background: #fff !important;
+	border: 1px solid #e5e7eb !important;
+	color: #111827 !important;
+	cursor: pointer;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.payam-bulk-platform-btn:hover,
+.payam-bulk-platform-btn:focus {
+	border-color: var(--payam-primary) !important;
+	box-shadow: 0 0 0 1px var(--payam-primary) inset !important;
+	outline: none !important;
+}
+
+.payam-bulk-platform-btn img {
+	width: 18px;
+	height: 18px;
+	object-fit: contain;
+	flex-shrink: 0;
+	display: block;
+}
+
+/* ── Bulk Send Modal overlay (mirrors admin-styles.css for non-payam screens) */
+.payam-bulk-modal-overlay {
+	position: fixed;
+	inset: 0;
+	z-index: 100000;
+	background: rgba(0, 0, 0, 0.55);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.payam-bulk-modal-inner {
+	position: relative;
+	background: #fff;
+	border-radius: 18px;
+	padding: 28px 32px 24px;
+	width: min(960px, 96vw);
+	max-height: 86vh;
+	overflow-y: auto;
+	box-shadow: 0 12px 48px rgba(0, 0, 0, 0.22);
+	direction: rtl;
+	text-align: right;
+	font-family: Vazirmatn, Tahoma, sans-serif;
+	color: #374151;
+}
+
+.payam-bulk-modal-inner h1,
+.payam-bulk-modal-inner h2,
+.payam-bulk-modal-inner h3,
+.payam-bulk-modal-inner h4,
+.payam-bulk-modal-inner h5,
+.payam-bulk-modal-inner h6 {
+	font-family: Vazirmatn, Tahoma, sans-serif !important;
+}
+
+/* Close button (top-left in RTL) */
+.payam-bulk-modal-inner .payam-modal-close {
+	position: absolute;
+	top: 14px;
+	left: 16px;
+	background: none;
+	border: none;
+	font-size: 22px;
+	cursor: pointer;
+	color: #9ca3af;
+	line-height: 1;
+	padding: 4px 8px;
+	border-radius: 999px;
+	transition: background 0.15s ease, color 0.15s ease;
+	display: none !important;
+}
+
+.payam-bulk-modal-inner .payam-modal-close:hover {
+	background: #f3f4f6;
+	color: #374151;
+}
+
+/* ── Header ───────────────────────────────────────────────────────────── */
+.payam-bulk-modal-inner .payam-bulk-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 24px;
+	padding: 0 0 20px;
+	margin: 0 0 10px;
+}
+
+.payam-bulk-modal-inner .payam-bulk-title {
+	font-size: 22px;
+	font-weight: 800;
+	color: #111827;
+	margin: 0;
+	line-height: 1.4;
+}
+
+.payam-bulk-modal-inner .payam-bulk-stats {
+	display: flex;
+	gap: 35px;
+	margin-left: 25px;
+	flex-wrap: wrap;
+}
+
+.payam-bulk-modal-inner .payam-bulk-stat {
+	text-align: center;
+	min-width: 56px;
+}
+
+.payam-bulk-modal-inner .payam-bulk-stat strong {
+	display: block;
+	font-size: 22px;
+	font-weight: 700;
+	color: #6b7280;
+	line-height: 1;
+	letter-spacing: -0.5px;
+}
+
+.payam-bulk-modal-inner .payam-bulk-stat span {
+	display: block;
+	margin-top: 8px;
+	font-size: 12px;
+	font-weight: 500;
+	color: #9ca3af;
+	white-space: nowrap;
+}
+
+/* ── Gray rounded panel ───────────────────────────────────────────────── */
+.payam-bulk-modal-inner .payam-bulk-panel {
+	background: #f3f4f6;
+	border-radius: 18px;
+	padding: 22px 26px 24px;
+	margin-bottom: 18px;
+}
+
+.payam-bulk-modal-inner .payam-bulk-panel-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	margin-bottom: 18px;
+}
+
+.payam-bulk-modal-inner .payam-bulk-panel-label {
+	font-size: 16px;
+	font-weight: 700;
+	color: #111827;
+}
+
+.payam-bulk-modal-inner .payam-bulk-panel-links {
+	display: flex;
+	gap: 24px;
+}
+
+.payam-bulk-modal-inner .payam-bulk-panel-links a {
+	font-size: 14px;
+	color: #1f2937;
+	text-decoration: underline;
+	text-underline-offset: 5px;
+	font-weight: 600;
+}
+
+.payam-bulk-modal-inner .payam-bulk-panel-links a:hover {
+	color: #FFB109;
+}
+
+/* ── Platform card grid ──────────────────────────────────────────────── */
+.payam-bulk-modal-inner .payam-bulk-platform-grid {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 16px;
+}
+
+.payam-bulk-modal-inner .payam-bulk-platform-card {
+	background: #fff;
+	border-radius: 16px;
+	padding: 18px 18px 16px;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+	display: flex;
+	flex-direction: column;
+}
+
+.payam-bulk-modal-inner .payam-bulk-platform-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 16px;
+}
+
+.payam-bulk-modal-inner .payam-bulk-platform-name {
+	font-size: 22px;
+	font-weight: 800;
+	color: #111827;
+	line-height: 1.2;
+}
+
+.payam-bulk-modal-inner .payam-bulk-platform-icon {
+	width: 28px;
+	height: 28px;
+	object-fit: contain;
+	flex-shrink: 0;
+	display: block;
+}
+
+.payam-bulk-modal-inner .payam-bulk-channel-row {
+	display: flex !important;
+	align-items: center !important;
+	gap: 10px !important;
+	padding: 8px 2px !important;
+	margin: 0 !important;
+	background: transparent !important;
+	border: none !important;
+	border-radius: 6px !important;
+	font-size: 15px !important;
+	font-weight: 700 !important;
+	color: #111827 !important;
+	cursor: pointer !important;
+	min-height: 0 !important;
+	transition: background 0.15s ease !important;
+}
+
+.payam-bulk-modal-inner .payam-bulk-channel-row:hover {
+	background: #fffaf0 !important;
+}
+
+.payam-bulk-modal-inner .payam-bulk-channel-row>span {
+	flex: 1;
+	text-align: right;
+	line-height: 1.5;
+}
+
+.payam-bulk-modal-inner .payam-bulk-channel-all {
+	font-weight: 700 !important;
+	color: #111827 !important;
+}
+
+/* ── Send method panel ───────────────────────────────────────────────── */
+.payam-bulk-modal-inner .payam-bulk-method-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	flex-wrap: wrap;
+}
+
+.payam-bulk-modal-inner .payam-bulk-method-options {
+	display: flex;
+	gap: 14px;
+	flex-wrap: wrap;
+}
+
+.payam-bulk-modal-inner .payam-bulk-pill {
+	display: inline-flex !important;
+	align-items: center !important;
+	gap: 14px !important;
+	background: #fff !important;
+	border: 1px solid #e5e7eb !important;
+	border-radius: 14px !important;
+	padding: 12px 22px !important;
+	margin: 0 !important;
+	color: #6b7280 !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+	cursor: pointer !important;
+	transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease !important;
+	min-height: 26px !important;
+}
+
+.payam-bulk-modal-inner .payam-bulk-pill:hover {
+	border-color: #FFB109 !important;
+}
+
+.payam-bulk-modal-inner .payam-bulk-pill.is-selected {
+	border-color: #FFB109 !important;
+	background: #fff !important;
+	color: #111827 !important;
+	font-weight: 700 !important;
+	box-shadow: 0 0 0 1px #FFB109 inset !important;
+}
+
+.payam-bulk-modal-inner .payam-bulk-pill input[type="radio"] {
+	margin: 0 !important;
+}
+
+.payam-bulk-modal-inner .payam-bulk-pill-warn {
+	font-style: normal;
+	color: #d63638;
+	font-size: 13px;
+	font-weight: 500;
+	white-space: nowrap;
+}
+
+.payam-bulk-modal-inner .payam-bulk-pill-warn[hidden] {
+	display: none !important;
+}
+
+.payam-bulk-modal-inner .payam-bulk-batch-fields {
+	margin-top: 14px;
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.payam-bulk-modal-inner .payam-bulk-batch-fields th {
+	font-size: 13px;
+	font-weight: 600;
+	color: #374151;
+	padding: 6px 8px 6px 0;
+	text-align: right;
+	vertical-align: middle;
+	width: auto;
+}
+
+.payam-bulk-modal-inner .payam-bulk-batch-fields td {
+	padding: 6px 16px 6px 0;
+	vertical-align: middle;
+}
+
+.payam-bulk-modal-inner .payam-bulk-batch-fields .description {
+	display: inline-block;
+	margin: 0 8px 0 0;
+	font-size: 12px;
+	color: #6b7280;
+}
+
+/* ── Cron warning row ─────────────────────────────────────────────────── */
+.payam-bulk-modal-inner .payam-bulk-cron-warn {
+	padding: 18px 4px 22px;
+	margin-bottom: 4px;
+}
+
+.payam-bulk-modal-inner .payam-bulk-cron-warn-head {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 10px;
+}
+
+.payam-bulk-modal-inner .payam-bulk-cron-warn-head strong {
+	font-size: 15px;
+	font-weight: 700;
+	color: #111827;
+}
+
+.payam-bulk-modal-inner .payam-bulk-cron-warn-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 22px;
+	height: 22px;
+	border-radius: 999px;
+	background: #d63638;
+	color: #fff;
+	font-size: 14px;
+	font-weight: 700;
+	line-height: 1;
+}
+
+.payam-bulk-modal-inner .payam-bulk-cron-warn p {
+	margin: 0 0 12px;
+	font-size: 14px;
+	color: #6b7280;
+	line-height: 1.85;
+	font-weight: 500;
+}
+
+.payam-bulk-modal-inner .payam-bulk-cron-link {
+	font-size: 14px;
+	color: #2271b1;
+	text-decoration: underline;
+	text-underline-offset: 4px;
+	font-weight: 500;
+}
+
+/* ── Footer ───────────────────────────────────────────────────────────── */
+.payam-bulk-modal-inner .payam-bulk-footer {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 18px;
+	padding-top: 18px;
+	border-top: 1px solid #e5e7eb;
+	flex-wrap: wrap;
+}
+
+.payam-bulk-modal-inner .payam-bulk-footer-log {
+	font-size: 14px;
+	color: #6b7280;
+	text-decoration: none;
+	order: 3;
+	font-weight: 500;
+}
+
+.payam-bulk-modal-inner .payam-bulk-footer-log:hover {
+	color: #FFB109;
+	text-decoration: underline;
+}
+
+.payam-bulk-modal-inner .payam-bulk-result-counters {
+	display: flex;
+	align-items: center;
+	gap: 24px;
+	flex: 1;
+	justify-content: center;
+	order: 2;
+	flex-wrap: wrap;
+}
+
+.payam-bulk-modal-inner .payam-bulk-result-stat {
+	text-align: center;
+}
+
+.payam-bulk-modal-inner .payam-bulk-result-stat strong {
+	display: block;
+	font-size: 22px;
+	font-weight: 700;
+	line-height: 1;
+}
+
+.payam-bulk-modal-inner .payam-bulk-result-stat.ok strong {
+	color: #00a32a;
+}
+
+.payam-bulk-modal-inner .payam-bulk-result-stat.fail strong {
+	color: #d63638;
+}
+
+.payam-bulk-modal-inner .payam-bulk-result-stat span {
+	display: block;
+	margin-top: 4px;
+	font-size: 12px;
+	color: #6b7280;
+	white-space: nowrap;
+	font-weight: 500;
+}
+
+.payam-bulk-modal-inner .payam-bulk-error-sample {
+	font-size: 13px;
+	color: #6b7280;
+	font-weight: 500;
+}
+
+.payam-bulk-modal-inner .payam-bulk-error-sample em {
+	font-style: normal;
+	color: #374151;
+	margin-right: 2px;
+}
+
+.payam-bulk-modal-inner .payam-bulk-footer-actions {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	order: 1;
+}
+
+.payam-bulk-modal-inner .payam-bulk-btn-primary {
+	background: #FFB109;
+	color: #fff;
+	border: none;
+	border-radius: 12px;
+	min-height: 50px;
+	min-width: 130px;
+	padding: 0 36px;
+	font-size: 17px;
+	font-weight: 800;
+	cursor: pointer;
+	transition: background 0.2s ease, box-shadow 0.2s ease;
+	font-family: Vazirmatn, Tahoma, sans-serif;
+}
+
+.payam-bulk-modal-inner .payam-bulk-btn-primary:hover,
+.payam-bulk-modal-inner .payam-bulk-btn-primary:focus {
+	background: #E59A00;
+	box-shadow: 0 4px 14px rgba(255, 177, 9, 0.35);
+	outline: none;
+}
+
+.payam-bulk-modal-inner .payam-bulk-btn-primary:disabled {
+	opacity: 0.6;
+	cursor: not-allowed;
+	box-shadow: none;
+}
+
+.payam-bulk-modal-inner .payam-bulk-btn-secondary {
+	background: #fff;
+	color: #9ca3af;
+	border: 1px solid #e5e7eb;
+	border-radius: 12px;
+	min-height: 50px;
+	min-width: 100px;
+	padding: 0 28px;
+	font-size: 15px;
+	font-weight: 600;
+	cursor: pointer;
+	transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+	font-family: Vazirmatn, Tahoma, sans-serif;
+}
+
+.payam-bulk-modal-inner .payam-bulk-btn-secondary:hover {
+	border-color: #FFB109;
+	background: #fffaf0;
+	color: #374151;
+}
+
+/* ── Scoped input styling ─────────────────────────────────────────────── */
+.payam-bulk-modal-inner input[type="text"],
+.payam-bulk-modal-inner input[type="url"],
+.payam-bulk-modal-inner input[type="number"],
+.payam-bulk-modal-inner input[type="datetime-local"],
+.payam-bulk-modal-inner select,
+.payam-bulk-modal-inner textarea {
+	border: 1px solid #e5e7eb !important;
+	border-radius: 8px !important;
+	min-height: 38px !important;
+	padding: 6px 10px !important;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+	font-family: Vazirmatn, Tahoma, sans-serif !important;
+	font-size: 13px !important;
+	color: #374151 !important;
+	background: #fff !important;
+	box-shadow: none !important;
+}
+
+.payam-bulk-modal-inner input[type="text"]:focus,
+.payam-bulk-modal-inner input[type="url"]:focus,
+.payam-bulk-modal-inner input[type="number"]:focus,
+.payam-bulk-modal-inner input[type="datetime-local"]:focus,
+.payam-bulk-modal-inner select:focus,
+.payam-bulk-modal-inner textarea:focus {
+	border-color: #FFB109 !important;
+	box-shadow: 0 0 0 2px rgba(255, 177, 9, 0.18) !important;
+	outline: none !important;
+}
+
+.payam-bulk-modal-inner input[type="number"].small-text {
+	width: 80px !important;
+}
+
+/* Custom checkbox + radio — override WP admin teal with payam orange */
+.payam-bulk-modal-inner input[type="checkbox"],
+.payam-bulk-modal-inner input[type="radio"] {
+	-webkit-appearance: none !important;
+	appearance: none !important;
+	accent-color: #FFB109 !important;
+	width: 18px !important;
+	height: 18px !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	background: #fff !important;
+	border: 1.5px solid #d1d5db !important;
+	cursor: pointer !important;
+	flex-shrink: 0 !important;
+	box-shadow: none !important;
+	transition: background 0.15s ease, border-color 0.15s ease !important;
+	position: relative !important;
+	vertical-align: middle !important;
+}
+
+.payam-bulk-modal-inner input[type="checkbox"] {
+	border-radius: 4px !important;
+}
+
+.payam-bulk-modal-inner input[type="radio"] {
+	border-radius: 999px !important;
+}
+
+.payam-bulk-modal-inner input[type="checkbox"]:hover,
+.payam-bulk-modal-inner input[type="radio"]:hover {
+	border-color: #FFB109 !important;
+}
+
+.payam-bulk-modal-inner input[type="checkbox"]:checked {
+	background: #FFB109 !important;
+	border-color: #FFB109 !important;
+}
+
+.payam-bulk-modal-inner input[type="checkbox"]:checked::before,
+.payam-bulk-modal-inner input[type="checkbox"]:checked::after {
+	content: '' !important;
+	display: none !important;
+}
+
+.payam-bulk-modal-inner input[type="radio"]:checked {
+	border-color: #FFB109 !important;
+	background: #fff !important;
+}
+
+.payam-bulk-modal-inner input[type="radio"]:checked::before {
+	content: '' !important;
+	display: block !important;
+	width: 10px !important;
+	height: 10px !important;
+	border-radius: 999px !important;
+	background: #FFB109 !important;
+	position: absolute !important;
+	top: 50% !important;
+	left: 50% !important;
+	transform: translate(-50%, -50%) !important;
+	margin: 0 !important;
+}
+
+.payam-bulk-modal-inner input[type="checkbox"]:focus,
+.payam-bulk-modal-inner input[type="radio"]:focus {
+	outline: none !important;
+	box-shadow: 0 0 0 3px rgba(255, 177, 9, 0.18) !important;
+}
+
+#payam-bulk-send-result {
+	font-size: 13px;
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────── */
+@media (max-width: 880px) {
+	.payam-bulk-modal-inner .payam-bulk-platform-grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+
+	.payam-bulk-modal-inner .payam-bulk-stats {
+		gap: 20px;
+	}
+}
+
+@media (max-width: 540px) {
+	.payam-bulk-modal-inner {
+		padding: 22px 18px 18px;
+	}
+
+	.payam-bulk-modal-inner .payam-bulk-platform-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.payam-bulk-modal-inner .payam-bulk-header,
+	.payam-bulk-modal-inner .payam-bulk-method-row,
+	.payam-bulk-modal-inner .payam-bulk-footer {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.payam-bulk-modal-inner .payam-bulk-stats {
+		justify-content: space-between;
+	}
+}
+
+/* ── Metabox (edit-post screen) ─────────────────────────────────────────── */
+.payam-post-meta {
+	font-family: Vazirmatn, Tahoma, sans-serif;
+	direction: rtl;
+	text-align: right;
+}
+
+.payam-post-meta .payam-checkbox-label {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin-bottom: 4px;
+	cursor: pointer;
+	font-size: 13px;
+	font-family: Vazirmatn, Tahoma, sans-serif;
+}
+
+.payam-post-meta .payam-channel-badge {
+	font-size: 11px;
+	padding: 1px 6px;
+	border-radius: 4px;
+	background: #f3f4f6;
+	color: #374151;
+	margin-right: auto;
+	font-family: Vazirmatn, Tahoma, sans-serif;
+}
+
+.payam-post-meta .button.payam-send-post {
+	font-family: Vazirmatn, Tahoma, sans-serif !important;
+}
+
+.payam-post-meta .payam-send-status {
+	margin: 4px 0;
+	font-size: 12px;
+}
+/* ── Jalali (Persian) date/time picker — bulk schedule modal ───────────
+ * Compact, minimal. Palette matched to .payam-bulk-modal-inner buttons:
+ * accent #FFB109 (hover #E59A00), border #e5e7eb, text #374151. */
+.payam-jdt {
+	position: relative;
+	max-width: 232px;
+}
+
+.payam-jdt-display {
+	width: 100%;
+	font-family: Vazirmatn, Tahoma, sans-serif;
+}
+
+.payam-jdt-pop {
+	position: absolute;
+	top: calc(100% + 6px);
+	right: 0;
+	z-index: 100001;
+	width: 232px;
+	background: #fff;
+	border: 1px solid #e5e7eb;
+	border-radius: 12px;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, .14);
+	padding: 8px;
+	direction: rtl;
+	font-family: Vazirmatn, Tahoma, sans-serif;
+	color: #374151;
+}
+
+/* Flip above the field when there is more room above (set via JS .is-above). */
+.payam-jdt-pop.is-above {
+	top: auto;
+	bottom: calc(100% + 6px);
+}
+
+.payam-jdt-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 6px;
+}
+
+.payam-jdt-title {
+	font-size: 12.5px;
+	font-weight: 700;
+	color: #111827;
+}
+
+.payam-jdt-nav {
+	border: 1px solid #e5e7eb;
+	background: #fff;
+	border-radius: 8px;
+	width: 24px;
+	height: 24px;
+	font-size: 15px;
+	line-height: 1;
+	cursor: pointer;
+	color: #6b7280;
+	transition: border-color .2s ease, color .2s ease, background .2s ease;
+}
+
+.payam-jdt-nav:hover {
+	border-color: #FFB109;
+	background: #fffaf0;
+	color: #374151;
+}
+
+.payam-jdt-grid {
+	display: grid;
+	grid-template-columns: repeat(7, 1fr);
+	gap: 1px;
+}
+
+.payam-jdt-wd {
+	text-align: center;
+	font-size: 10px;
+	font-weight: 700;
+	color: #9ca3af;
+	padding: 2px 0;
+}
+
+.payam-jdt-day {
+	border: none;
+	background: transparent;
+	border-radius: 7px;
+	height: 26px;
+	font-size: 11.5px;
+	cursor: pointer;
+	color: #374151;
+	font-family: inherit;
+	transition: background .15s ease, color .15s ease;
+}
+
+.payam-jdt-day:hover {
+	background: #fffaf0;
+}
+
+.payam-jdt-day.is-empty {
+	visibility: hidden;
+	cursor: default;
+}
+
+.payam-jdt-day.is-today {
+	box-shadow: inset 0 0 0 1px #FFB109;
+}
+
+.payam-jdt-day.is-selected {
+	background: #FFB109;
+	color: #fff;
+	font-weight: 700;
+	box-shadow: 0 0 0 1px #FFB109 inset;
+}
+
+.payam-jdt-time {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	margin-top: 8px;
+	padding-top: 8px;
+	border-top: 1px solid #f0f0f1;
+}
+
+.payam-jdt-time-label {
+	font-size: 11.5px;
+	color: #6b7280;
+	margin-left: auto;
+}
+
+.payam-jdt-time select {
+	min-width: 46px !important;
+	min-height: 30px !important;
+	padding: 2px 4px !important;
+	border: 1px solid #e5e7eb !important;
+	border-radius: 8px !important;
+	direction: ltr;
+	text-align: center;
+	font-size: 12px !important;
+	color: #374151 !important;
+}
+
+.payam-jdt-time select:focus {
+	border-color: #FFB109 !important;
+	box-shadow: 0 0 0 2px rgba(255, 177, 9, .18) !important;
+	outline: none !important;
+}
+
+.payam-jdt-colon {
+	font-weight: 700;
+	color: #374151;
+}
+
+.payam-jdt-foot {
+	display: flex;
+	justify-content: space-between;
+	gap: 6px;
+	margin-top: 8px;
+}
+
+.payam-jdt-foot button {
+	flex: 1;
+	text-align: center;
+	min-height: 34px;
+	border-radius: 10px;
+	font-size: 13px;
+	font-weight: 700;
+	cursor: pointer;
+	font-family: Vazirmatn, Tahoma, sans-serif;
+	transition: background .2s ease, border-color .2s ease, color .2s ease, box-shadow .2s ease;
+}
+
+/* "today" → secondary button style */
+.payam-jdt-foot .payam-jdt-today {
+	background: #fff;
+	color: #9ca3af;
+	border: 1px solid #e5e7eb;
+	font-weight: 600;
+}
+
+.payam-jdt-foot .payam-jdt-today:hover {
+	border-color: #FFB109;
+	background: #fffaf0;
+	color: #374151;
+}
+
+/* "confirm" → primary gold button style */
+.payam-jdt-foot .payam-jdt-ok {
+	background: #FFB109;
+	color: #fff;
+	border: none;
+}
+
+.payam-jdt-foot .payam-jdt-ok:hover {
+	background: #E59A00;
+	box-shadow: 0 4px 12px rgba(255, 177, 9, .32);
+}
