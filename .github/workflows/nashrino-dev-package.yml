@@ -1,0 +1,31 @@
+name: Publish existing Nashrino development package
+on:
+  push:
+    branches: ['arena/372a51c4-payam-wordpress-plugin']
+    paths: ['.github/workflows/nashrino-dev-package.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify existing archive and publish prerelease asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo '5a923a897519ba1fad1fd1c9749f2ea35f192a5b13421165034c5349776220ff  releases/nashrino-0.2.0-dev.zip' | sha256sum -c -
+          unzip -t releases/nashrino-0.2.0-dev.zip
+          if ! gh release view nashrino-0.2.0-dev >/dev/null 2>&1; then
+            gh release create nashrino-0.2.0-dev --target "$GITHUB_SHA" --prerelease --title 'Nashrino 0.2.0-dev — Development / Staging' --notes 'DEVELOPMENT/STAGING ONLY. Not final or production-ready. Download the ZIP asset, not the auto-generated source archives. The asset is the current development workspace snapshot; source archives at the tag are not the packaged plugin source. MySQL/WooCommerce/HPOS/live API acceptance remains incomplete. SHA-256: 5a923a897519ba1fad1fd1c9749f2ea35f192a5b13421165034c5349776220ff'
+          fi
+          gh release upload nashrino-0.2.0-dev releases/nashrino-0.2.0-dev.zip
+          mkdir -p /tmp/nashrino-release-verification
+          gh release download nashrino-0.2.0-dev --pattern nashrino-0.2.0-dev.zip --dir /tmp/nashrino-release-verification
+          echo '5a923a897519ba1fad1fd1c9749f2ea35f192a5b13421165034c5349776220ff  /tmp/nashrino-release-verification/nashrino-0.2.0-dev.zip' | sha256sum -c -
+          curl --fail --location --retry 3 'https://github.com/wordpressphoto1423-dot/payam-wordpress-plugin/releases/download/nashrino-0.2.0-dev/nashrino-0.2.0-dev.zip' --output /tmp/nashrino-public-download.zip
+          echo '5a923a897519ba1fad1fd1c9749f2ea35f192a5b13421165034c5349776220ff  /tmp/nashrino-public-download.zip' | sha256sum -c -
